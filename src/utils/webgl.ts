@@ -285,12 +285,12 @@ export function createSlotScreenTexture(options: {
     ly += 38;
   }
 
-  // Bottom slot status line
+  // Studio footer status line
   ctx.fillStyle = 'rgba(255, 106, 26, 0.14)';
   ctx.fillRect(38, h - 62, w - 76, 30);
   ctx.fillStyle = accent;
   ctx.font = '500 12px "JetBrains Mono", monospace';
-  ctx.fillText(`IMAGE SLOT · ${options.slotId} · READY FOR ASSET SWAP`, 48, h - 42);
+  ctx.fillText('THE DOCKYARD STUDIO · LAGOS', 48, h - 42);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;

@@ -199,6 +199,62 @@ export const IMAGE_SLOTS: Record<string, ImageSlot> = {
     aspect: '3:4',
     src: null,
   },
+  'IMG-22': {
+    slotId: 'IMG-22',
+    label: 'Atelier Meridian — 01 Genesis (Calibre M-01)',
+    aspect: '16:9',
+    src: '/assets/optimized/Screenshot_2026-11-27_122426_42b10d07.webp',
+    caption: 'Calibre M-01 skeleton tourbillon hero showcase & reserve controls',
+  },
+  'IMG-23': {
+    slotId: 'IMG-23',
+    label: 'Atelier Meridian — 03 Cadence (Exploded View)',
+    aspect: '16:9',
+    src: '/assets/optimized/Screenshot_2026-11-27_122451_42a78989.webp',
+    caption: 'Exploded 3D gear train, sapphire crystal & 4 Hz / 5 Hz cadence view',
+  },
+  'IMG-24': {
+    slotId: 'IMG-24',
+    label: 'Atelier Meridian — 04 Metallurgy',
+    aspect: '16:9',
+    src: '/assets/optimized/Screenshot_2026-11-27_122513_699cd9d7.webp',
+    caption: 'Material specimens & Titanium / Gold / Black / Rose Pink finish selector',
+  },
+  'IMG-25': {
+    slotId: 'IMG-25',
+    label: 'Atelier Meridian — 05 Private Allocation',
+    aspect: '16:9',
+    src: '/assets/optimized/Screenshot_2026-11-27_122544_45b03d54.webp',
+    caption: 'Commission configuration drawer: case finish, strap & wrist sizing',
+  },
+  'IMG-26': {
+    slotId: 'IMG-26',
+    label: 'VELORA — Form in Absence (AW26 Campaign)',
+    aspect: '16:9',
+    src: '/assets/optimized/Screenshot_2026-11-27_134531_35e041f2.webp',
+    caption: 'VELORA AW26 Monolith Archive editorial campaign hero & look card',
+  },
+  'IMG-27': {
+    slotId: 'IMG-27',
+    label: 'VELORA — Fusion Form Lookbook',
+    aspect: '16:9',
+    src: '/assets/optimized/Screenshot_2026-11-27_134546_50df2ed4.webp',
+    caption: 'Trench Silhouette, Down Cocoon & Draped Column interactive study grid',
+  },
+  'IMG-28': {
+    slotId: 'IMG-28',
+    label: 'VELORA — Pattern Laboratory (About)',
+    aspect: '16:9',
+    src: '/assets/optimized/Screenshot_2026-11-27_134657_89747172.webp',
+    caption: 'Editorial typography & pattern laboratory story section',
+  },
+  'IMG-29': {
+    slotId: 'IMG-29',
+    label: 'VELORA — Product Detail & Bag Flow',
+    aspect: '16:9',
+    src: '/assets/optimized/Screenshot_2026-11-27_134736_b971d84b.webp',
+    caption: 'Asymmetric Ribbed Merino Turtleneck with colour swatches, sizing & Add to Bag',
+  },
 };
 
 export interface ExperienceItem {
@@ -246,7 +302,7 @@ export const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export interface CaseStudyProject {
-  id: 'kelvjessia' | 'food-delivery';
+  id: 'kelvjessia' | 'food-delivery' | 'atelier-meridian' | 'velora';
   badge: string;
   title: string;
   subtitle: string;
@@ -360,6 +416,59 @@ export const DESIGN_PROJECTS: CaseStudyProject[] = [
     },
     panelPosition: [3.3, 2.2, -3.5],
     panelRotation: [0, -0.26, 0],
+  },
+];
+
+export const BUILD_WEBSITES: CaseStudyProject[] = [
+  {
+    id: 'atelier-meridian',
+    badge: '3D Horology Website · Zone 2 Build',
+    title: 'Atelier Meridian — Calibre M-01',
+    subtitle: 'Procedural 3D tourbillon showcase with AgX tone mapping',
+    stack: ['React 19', 'TypeScript', 'Three.js / R3F', 'GSAP', 'Lenis', 'Tailwind v4'],
+    summary:
+      'An interactive 3D luxury watch experience for the Calibre M-01 skeleton tourbillon, built with 100% procedural Three.js geometry, lighting, and Canvas textures with AgX tone mapping.',
+    highlights: [
+      'Core & 3D Stack: React 19.3.1, TypeScript 7.0.2 (strict, ES2022), Vite 8.4.0, Tailwind CSS 4.3.5, Three.js 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, and @react-three/postprocessing 3.2.2.',
+      'Choreographed GSAP 3.15.1 ScrollTrigger & Commission assembly timelines paired with Lenis 1.3.29 smooth scroll across Genesis, Anatomy, Cadence (4 Hz vs. 5 Hz), Metallurgy, and Commission chapters.',
+      'Interactive case colorway switcher (Grade 5 Titanium, 18k Champagne Gold, Black Metallic, Rose Pink), material specimens (Synthetic Ruby 1.76 IOR, Domed Sapphire Crystal), and Private Allocation reservation drawer.',
+      'Styled with lucide-react 1.81.0 and Google Fonts (Instrument Serif, Geist, Geist Mono).',
+    ],
+    links: [
+      {
+        label: 'Open Live Site',
+        url: 'https://atelier-meridian-calibre-m-01.vercel.app/',
+        primary: true,
+      },
+    ],
+    imageSlots: ['IMG-22', 'IMG-23', 'IMG-24', 'IMG-25'],
+    panelPosition: [-3.05, 1.45, 1.25],
+    panelRotation: [0, 0.34, 0],
+  },
+  {
+    id: 'velora',
+    badge: 'Editorial Fashion E-Commerce · Zone 2 Build',
+    title: 'Veldora (VELORA) — AW26 Monolith Archive',
+    subtitle: 'Architectural clothing storefront & campaign lookbook',
+    stack: ['React 19', 'TypeScript', 'React Router 7', 'Motion', 'Tailwind v4', 'Vite'],
+    summary:
+      'An editorial luxury clothing storefront engineered with React 19, route-level code splitting, scroll-linked Motion animations, viewport-gated campaign films, and persistent client-side bag & wishlist state.',
+    highlights: [
+      'Core & Routing: React 19.0.1, TypeScript 7.0.2, Vite 8.3.0 with React.lazy + Suspense splitting, Vercel SPA rewrites, React Router DOM 7.18.6, and Context API + localStorage/sessionStorage bag, wishlist & demo order persistence.',
+      'Motion & Web APIs: Motion 12.23.24 (useScroll, useTransform, useSpring, useMotionValue, AnimatePresence, useReducedMotion), IntersectionObserver for viewport-only runway video playback, and requestAnimationFrame archive drift.',
+      'Editorial Typography & Styling: Tailwind CSS v4 (4.3.3), Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono, and Lucide React 0.546.0.',
+      'Media Pipeline: 16 studio & editorial JPGs plus 7 Google Flow assets (3 looping MP4 campaign/runway films, 3 isolated full-body cutout stills, and 1 2K macro still).',
+    ],
+    links: [
+      {
+        label: 'Open Live Site',
+        url: 'https://veldora-rho.vercel.app/',
+        primary: true,
+      },
+    ],
+    imageSlots: ['IMG-26', 'IMG-27', 'IMG-28', 'IMG-29'],
+    panelPosition: [2.95, 1.45, 1.25],
+    panelRotation: [0, -0.34, 0],
   },
 ];
 

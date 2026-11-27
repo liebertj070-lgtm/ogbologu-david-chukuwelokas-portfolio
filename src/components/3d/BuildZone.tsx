@@ -1,7 +1,8 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { IMAGE_SLOTS, JUTIMA_PROJECT, SKILL_GROUPS } from '../../data/content';
+import { BUILD_WEBSITES, IMAGE_SLOTS, JUTIMA_PROJECT, SKILL_GROUPS } from '../../data/content';
+import type { CaseStudyProject } from '../../data/content';
 import type { FocusTarget } from '../../types/portfolio';
 import { createCodeMonolithTexture, createSlotScreenTexture } from '../../utils/webgl';
 
@@ -9,14 +10,128 @@ interface BuildZoneProps {
   reducedMotion: boolean;
   scrollProgressRef: React.MutableRefObject<number>;
   onSelectDevicePreview: (focus: FocusTarget) => void;
+  onSelectBuildProject: (project: CaseStudyProject, focus: FocusTarget) => void;
   onSelectJutima: (focus: FocusTarget) => void;
   onHoverLabel: (label: string | null) => void;
+}
+
+function BuildWebsiteMonitor({
+  project,
+  onSelect,
+  onHoverLabel,
+}: {
+  project: CaseStudyProject;
+  onSelect: () => void;
+  onHoverLabel: (label: string | null) => void;
+}) {
+  const [hovered, setHovered] = useState(false);
+
+  const screenTex = useMemo(() => {
+    const slotId = project.imageSlots[0];
+    const slot = slotId ? IMAGE_SLOTS[slotId] : undefined;
+    if (slot?.src) {
+      const tex = new THREE.TextureLoader().load(slot.src, (loaded) => {
+        const img = loaded.image as HTMLImageElement | undefined;
+        if (!img || !img.width || !img.height) return;
+        const imgAspect = img.width / img.height;
+        const frameAspect = 2.1 / 1.24;
+        if (imgAspect > frameAspect) {
+          const rx = frameAspect / imgAspect;
+          loaded.repeat.set(rx, 1);
+          loaded.offset.set((1 - rx) * 0.5, 0);
+        } else {
+          const ry = imgAspect / frameAspect;
+          loaded.repeat.set(1, ry);
+          loaded.offset.set(0, (1 - ry) * 0.5);
+        }
+        loaded.needsUpdate = true;
+      });
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+    return createSlotScreenTexture({
+      slotId: 'LIVE WEB BUILD',
+      title: project.title,
+      subtitle: project.stack.join(' · '),
+      badge: 'CLICK TO INSPECT SITE',
+      lines: project.highlights.slice(0, 2),
+      accent: project.id === 'atelier-meridian' ? '#E2B46E' : '#4DE1FF',
+      secondary: '#FF6A1A',
+      width: 640,
+      height: 380,
+    });
+  }, [project]);
+
+  useEffect(() => {
+    return () => {
+      screenTex.dispose();
+    };
+  }, [screenTex]);
+
+  const accentColor = project.id === 'atelier-meridian' ? '#E2B46E' : '#4DE1FF';
+  const py = project.panelPosition[1];
+  const stanchionHeight = Math.max(0.2, py - 0.69);
+  const stanchionCenterY = -py + stanchionHeight / 2;
+
+  return (
+    <group
+      position={project.panelPosition}
+      rotation={project.panelRotation}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+        onHoverLabel('Inspect');
+      }}
+      onPointerOut={() => {
+        setHovered(false);
+        onHoverLabel(null);
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        onSelect();
+      }}
+    >
+      {/* Brushed dark steel monitor housing */}
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[2.26, 1.38, 0.08]} />
+        <meshPhysicalMaterial color="#181D26" metalness={0.85} roughness={0.28} />
+      </mesh>
+
+      {/* Crisp WebP screen face */}
+      <mesh position={[0, 0, 0.045]}>
+        <planeGeometry args={[2.1, 1.24]} />
+        <meshBasicMaterial map={screenTex} toneMapped={false} />
+      </mesh>
+
+      {/* Top accent strip */}
+      <mesh position={[0, 0.705, 0.015]}>
+        <boxGeometry args={[2.26, 0.028, 0.085]} />
+        <meshStandardMaterial
+          color={accentColor}
+          emissive={accentColor}
+          emissiveIntensity={hovered ? 3.0 : 1.35}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Grounded floor stanchion + weighted steel base plate */}
+      <mesh position={[0, stanchionCenterY, -0.02]} castShadow>
+        <cylinderGeometry args={[0.045, 0.06, stanchionHeight, 12]} />
+        <meshStandardMaterial color="#1A1F29" metalness={0.85} roughness={0.32} />
+      </mesh>
+      <mesh position={[0, -py + 0.025, -0.02]} receiveShadow>
+        <boxGeometry args={[0.72, 0.05, 0.44]} />
+        <meshStandardMaterial color="#12161E" metalness={0.8} roughness={0.4} />
+      </mesh>
+    </group>
+  );
 }
 
 export function BuildZone({
   reducedMotion,
   scrollProgressRef,
   onSelectDevicePreview,
+  onSelectBuildProject,
   onSelectJutima,
   onHoverLabel,
 }: BuildZoneProps) {
@@ -95,7 +210,7 @@ export function BuildZone({
       return t;
     }
     return createSlotScreenTexture({
-      slotId: 'IMG-02 · LIVE BUILD',
+      slotId: 'LIVE BUILD',
       title: 'KELVJESSIA.VERCEL.APP',
       subtitle: 'Next.js · Tailwind · Supabase · Paystack · Mapbox',
       badge: 'CLICK TO INSPECT LIVE PREVIEW',
@@ -290,10 +405,30 @@ export function BuildZone({
         </group>
       </group>
 
-      {/* JUTIMA Compact Hardware Card */}
+      {/* Atelier Meridian & VELORA Grounded Showcase Monitors */}
+      {BUILD_WEBSITES.map((project) => {
+        const [px, py, pz] = project.panelPosition;
+        return (
+          <BuildWebsiteMonitor
+            key={project.id}
+            project={project}
+            onHoverLabel={onHoverLabel}
+            onSelect={() => {
+              onSelectBuildProject(project, {
+                id: project.id,
+                type: 'case-study',
+                cameraPos: [px * 0.85, py + 0.1, -21 + pz + 3.4],
+                lookAt: [px, py, -21 + pz],
+              });
+            }}
+          />
+        );
+      })}
+
+      {/* JUTIMA Compact Hardware Card (elevated center-top above Kelvjessia pedestal) */}
       <group
-        position={[3.0, 1.25, 1.2]}
-        rotation={[0, -0.35, 0]}
+        position={[-0.1, 3.25, -0.5]}
+        rotation={[0, 0, 0]}
         onPointerOver={(e) => {
           e.stopPropagation();
           setJutimaHover(true);
@@ -308,8 +443,8 @@ export function BuildZone({
           onSelectJutima({
             id: 'jutima',
             type: 'jutima',
-            cameraPos: [1.9, 1.5, -17.1],
-            lookAt: [3.0, 1.25, -19.8],
+            cameraPos: [-0.1, 3.25, -18.0],
+            lookAt: [-0.1, 3.25, -21.5],
           });
         }}
       >

@@ -38,9 +38,9 @@ export function AboutZone({ reducedMotion }: AboutZoneProps) {
       return t;
     }
     return createSlotScreenTexture({
-      slotId: 'IMG-01',
+      slotId: 'STUDIO PROFILE',
       title: 'JOHAN · OGBOLOGU DAVID',
-      subtitle: 'Portrait / Profile Photo Slot',
+      subtitle: 'Creative Technologist & Designer',
       badge: 'LAGOS, NIGERIA · AUGUSTINE UNIV.',
       lines: [
         'B.Sc. Computer Science (300 Level, 2027)',

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
+  BUILD_WEBSITES,
   CREATE_MEDIA_ITEMS,
   DESIGN_PROJECTS,
   EXPERIENCES,
@@ -212,7 +213,7 @@ export function HudOverlay({
                     ) : (
                       <div className="flex aspect-[3/4] flex-col items-center justify-center gap-1 rounded-lg bg-[#07090E] text-center">
                         <ImageIcon className="h-4 w-4 text-[#4DE1FF]" />
-                        <span className="font-mono text-[10px] text-white">IMG-01</span>
+                        <span className="font-mono text-[10px] text-white">{PROFILE.preferredName}</span>
                       </div>
                     )}
                   </div>
@@ -315,6 +316,27 @@ export function HudOverlay({
                     <p className="mt-1 text-zinc-300">{JUTIMA_PROJECT.summary}</p>
                   </div>
                 )}
+
+                {/* Built Websites Showcase (Atelier Meridian & VELORA) */}
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {BUILD_WEBSITES.map((proj) => (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      onClick={() => onOpenProject(proj)}
+                      data-cursor="View"
+                      className="group rounded-xl border border-white/12 bg-[#11151E] p-3 text-left transition-colors hover:border-[#4DE1FF]"
+                    >
+                      <p className="font-mono text-[10px] text-[#FF6A1A] truncate">
+                        {proj.stack.slice(0, 3).join(' · ')}
+                      </p>
+                      <h3 className="mt-1 font-display text-sm font-bold text-white group-hover:text-[#4DE1FF]">
+                        {proj.title}
+                      </h3>
+                      <p className="mt-1 text-[11px] text-zinc-400 line-clamp-2">{proj.summary}</p>
+                    </button>
+                  ))}
+                </div>
 
                 {/* Grouped Skills exactly as PART 2 */}
                 <div className="space-y-2.5 border-t border-white/10 pt-3">

@@ -1,5 +1,6 @@
 import { Download, ExternalLink, FileText, Film, Image as ImageIcon, Box } from 'lucide-react';
 import {
+  BUILD_WEBSITES,
   CREATE_MEDIA_ITEMS,
   DESIGN_PROJECTS,
   EXPERIENCES,
@@ -116,8 +117,8 @@ export function Fallback2D({
             ) : (
               <div className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-[#0A0C11] p-6 text-center">
                 <ImageIcon className="h-7 w-7 text-[#FF6A1A]" />
-                <span className="font-mono text-xs font-semibold text-white">IMG-01</span>
-                <span className="text-xs text-zinc-400">Portrait / Profile Photo Slot</span>
+                <span className="font-mono text-xs font-semibold text-white">{PROFILE.preferredName}</span>
+                <span className="text-xs text-zinc-400">Studio Portrait</span>
               </div>
             )}
           </div>
@@ -200,13 +201,59 @@ export function Fallback2D({
             ))}
           </div>
 
-          {/* JUTIMA Compact Card */}
-          <div id="build" className="rounded-2xl border border-white/10 bg-[#10131A] p-5">
-            <p className="font-mono text-xs text-[#4DE1FF]">
-              {JUTIMA_PROJECT.context} · {JUTIMA_PROJECT.stack.join(' · ')}
-            </p>
-            <h3 className="mt-1 font-display text-lg font-bold text-white">{JUTIMA_PROJECT.title}</h3>
-            <p className="mt-1 text-sm text-zinc-300">{JUTIMA_PROJECT.summary}</p>
+          {/* Zone 2: Web Engineering Builds + JUTIMA */}
+          <div id="build" className="space-y-4">
+            <div className="grid gap-6 lg:grid-cols-2">
+              {BUILD_WEBSITES.map((proj) => (
+                <article
+                  key={proj.id}
+                  className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#10131A] p-6 space-y-5"
+                >
+                  <div className="space-y-3">
+                    <p className="font-mono text-xs text-[#4DE1FF]">
+                      {proj.badge} · {proj.stack.join(' / ')}
+                    </p>
+                    <h3 className="font-display text-2xl font-extrabold text-white">{proj.title}</h3>
+                    <p className="text-sm text-zinc-300">{proj.summary}</p>
+                    <ul className="space-y-1.5 text-xs leading-relaxed text-zinc-400">
+                      {proj.highlights.slice(0, 2).map((h, i) => (
+                        <li key={i}>• {h}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => onOpenProject(proj)}
+                      className="rounded-lg bg-[#4DE1FF] px-4 py-2 text-xs font-semibold text-black hover:bg-[#7ae9ff] whitespace-nowrap"
+                    >
+                      Read Project Details
+                    </button>
+                    {proj.links.slice(0, 2).map((l) => (
+                      <a
+                        key={l.url}
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 px-3 py-2 text-xs text-zinc-200 hover:border-[#4DE1FF] whitespace-nowrap"
+                      >
+                        <span>{l.label}</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-[#10131A] p-5">
+              <p className="font-mono text-xs text-[#4DE1FF]">
+                {JUTIMA_PROJECT.context} · {JUTIMA_PROJECT.stack.join(' · ')}
+              </p>
+              <h3 className="mt-1 font-display text-lg font-bold text-white">{JUTIMA_PROJECT.title}</h3>
+              <p className="mt-1 text-sm text-zinc-300">{JUTIMA_PROJECT.summary}</p>
+            </div>
           </div>
         </section>
 

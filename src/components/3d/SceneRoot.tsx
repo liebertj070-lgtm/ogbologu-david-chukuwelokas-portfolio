@@ -31,6 +31,7 @@ interface SceneRootProps {
   onContextLost: () => void;
   onFocusProject: (project: CaseStudyProject, focus: FocusTarget) => void;
   onSelectDevicePreview: (focus: FocusTarget) => void;
+  onSelectBuildProject: (project: CaseStudyProject, focus: FocusTarget) => void;
   onSelectJutima: (focus: FocusTarget) => void;
   onSelectMedia: (item: CreateMediaItem, focus: FocusTarget) => void;
   onTriggerClapper: () => void;
@@ -115,6 +116,7 @@ export function SceneRoot({
   onContextLost,
   onFocusProject,
   onSelectDevicePreview,
+  onSelectBuildProject,
   onSelectJutima,
   onSelectMedia,
   onTriggerClapper,
@@ -175,6 +177,7 @@ export function SceneRoot({
             reducedMotion={reducedMotion}
             scrollProgressRef={scrollProgressRef}
             onSelectDevicePreview={onSelectDevicePreview}
+            onSelectBuildProject={onSelectBuildProject}
             onSelectJutima={onSelectJutima}
             onHoverLabel={onHoverLabel}
           />

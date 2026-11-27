@@ -281,6 +281,7 @@ export default function App() {
             onContextLost={handleContextLost}
             onFocusProject={handleFocusProject}
             onSelectDevicePreview={handleSelectDevicePreview}
+            onSelectBuildProject={handleFocusProject}
             onSelectJutima={handleSelectJutima}
             onSelectMedia={handleSelectMedia}
             onTriggerClapper={triggerClapperEasterEgg}

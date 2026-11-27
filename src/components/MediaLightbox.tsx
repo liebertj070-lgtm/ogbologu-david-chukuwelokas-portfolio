@@ -93,7 +93,7 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
 
           {item.placeholderNote && (
             <div className="rounded-xl border border-[#FF6A1A]/30 bg-[#FF6A1A]/8 px-4 py-3 text-xs text-zinc-200">
-              <span className="font-mono font-semibold text-[#FF6A1A]">Slot Status: </span>
+              <span className="font-mono font-semibold text-[#FF6A1A]">Production Note: </span>
               {item.placeholderNote}
             </div>
           )}
@@ -197,8 +197,7 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
                       ) : (
                         <Film className="h-5 w-5 text-[#FF6A1A]" />
                       )}
-                      <span className="font-mono text-xs font-semibold text-white">{slot.slotId}</span>
-                      <span className="text-[11px] text-zinc-400">{slot.label}</span>
+                      <span className="text-xs font-medium text-zinc-300">{slot.label}</span>
                     </div>
                   )}
                 </div>

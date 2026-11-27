@@ -147,15 +147,19 @@ export function CaseStudyOverlay({ project, onClose }: CaseStudyOverlayProps) {
             </div>
           )}
 
-          {/* Image Slots Grid */}
+          {/* Project Gallery */}
           <div className="space-y-3 border-t border-white/10 pt-5">
             <div className="flex items-center justify-between">
               <h3 className="font-mono text-xs font-semibold text-zinc-300 uppercase">
-                Screen Slots ({project.imageSlots.join(', ')})
+                Project Gallery
               </h3>
               <span className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
                 <Smartphone className="h-3.5 w-3.5" />
-                Desktop &amp; Mobile
+                {project.id === 'food-delivery'
+                  ? 'Mobile Screens'
+                  : project.id === 'kelvjessia'
+                    ? 'Desktop & Mobile'
+                    : 'Key Views'}
               </span>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -179,18 +183,14 @@ export function CaseStudyOverlay({ project, onClose }: CaseStudyOverlayProps) {
                           referrerPolicy="no-referrer"
                           className="aspect-video w-full rounded-lg bg-[#07090D] object-contain"
                         />
-                        <div className="flex items-center justify-between gap-2 px-1">
-                          <span className="font-mono text-[10px] font-semibold text-[#FF6A1A]">
-                            {slot.slotId}
-                          </span>
-                          <span className="truncate text-[11px] text-zinc-300">{slot.label}</span>
-                        </div>
+                        <p className="truncate px-1 text-[11px] font-medium text-zinc-300">
+                          {slot.label}
+                        </p>
                       </div>
                     ) : (
                       <div className="flex aspect-video flex-col items-center justify-center gap-1.5 rounded-lg bg-[#090B10] px-3 text-center">
                         <ImageIcon className="h-5 w-5 text-[#FF6A1A]" />
-                        <span className="font-mono text-xs font-semibold text-white">{slot.slotId}</span>
-                        <span className="text-[11px] text-zinc-400">{slot.label}</span>
+                        <span className="text-[11px] font-medium text-zinc-300">{slot.label}</span>
                       </div>
                     )}
                   </div>
