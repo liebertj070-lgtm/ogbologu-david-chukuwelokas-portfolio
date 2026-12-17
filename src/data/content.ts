@@ -16,7 +16,7 @@ export const PROFILE = {
     'AI Content Creator',
     'Graphic Designer',
   ],
-  bio: "I'm a computer science student and creative technologist in Lagos. I design interfaces in Figma and build what I design: I took a transport booking platform from user flows and desktop and mobile screens all the way to a deployed Next.js website that real people can sign up and log in to. Alongside that, I edit video, make AI-assisted content, and design posters and flyers. I'm currently an intern at Naval Dockyard Limited, where I produce documentary-style video and branded event materials.",
+  bio: "I'm a computer science student and creative technologist in Lagos. I design interfaces in Figma and build what I design: I took a transport booking platform from user flows and desktop and mobile screens all the way to a deployed Next.js website that real people can sign up and log in to. Alongside that, I edit video, make AI-assisted content, and design posters and flyers. I interned at Naval Dockyard Limited (July–October 2026), where I produced documentary-style video and branded event materials.",
   education: {
     university: {
       degree: 'B.Sc. Computer Science',
@@ -274,7 +274,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Intern',
     organization: 'Naval Dockyard Limited',
     location: 'Lagos, Nigeria',
-    period: '31 July 2026 to present',
+    period: '31 July – 31 October 2026',
     bullets: [
       'Produced and edited a documentary-style video covering personnel, workshops, engineering activities and the working environment at the Dockyard.',
       'Planned the visual flow, selected footage and structured clips into a coherent story, editing in CapCut and DaVinci Resolve (timing, transitions, text, effects).',
